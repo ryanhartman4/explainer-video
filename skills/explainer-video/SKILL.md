@@ -16,6 +16,10 @@ and an MP4. It has two layers.
   stage with three.js, an orbit camera, and ready-made forms (an attractor, colliding galaxies, word clusters, a grid
   of tests, a flower, a waveform). The same points become each subject in turn.
 
+- **The map layer, when the story moves across the world** (`references/stage.md`, "A map"): Natural Earth
+  coastlines on one canvas, a camera that flies between places, a line that draws along great circles, pins that keep
+  their size. `references/method.md` section 15 is how to design that film.
+
 Read the first two before the first film, and the third before a 3D one. A complete film made this way is in
 `assets/demo/bloom/` (script, design, film): read its `SCRIPT.md` and `video/film.html` and work in the same shape.
 Each example folder has `film.jpg`, the finished film's contact sheet: look at one before you design.
@@ -70,7 +74,8 @@ cd <project-folder> && node tools/doctor.mjs
 The first copies the engine, fonts, tools and narration scripts and downloads nothing. The doctor lists anything
 missing. Add `--3d` to the first command when the film's picture is a shape, a space, a simulation or a crowd of
 things, or when the user asks for 3D or a showcase (`references/stage3d.md`, "When to use it"): it adds the point
-layer, three.js and the ready-made forms, and the film then starts from a 3D `film.html` in the `night` look. On a machine that has never made a film, run the `explainer-video-setup` skill. Ask the user before any
+layer, three.js and the ready-made forms, and the film then starts from a 3D `film.html` in the `night` look. Add
+`--map` when the story moves across the world: it adds `video/map/` (`references/stage.md`, "A map"). On a machine that has never made a film, run the `explainer-video-setup` skill. Ask the user before any
 install or download, naming what it is, where it comes from and its size. Two downloads are easy to miss: a project
 without Playwright needs `npm install --save-dev playwright-core` (8 MB), and the first `sh tools/audio.sh` fetches
 numpy and scipy through uv (about 60 MB) unless the doctor says they are cached.
@@ -148,7 +153,8 @@ there is none. The script is now locked: later changes go through this step agai
 Fill in `DESIGN.md` (one page: the anchor picture's layout with coordinates, the look, what each colour means).
 Choose the look by `references/method.md` section 11, and make the picture fill the frame: a correct diagram in a
 panel with empty margin reads as boring. When the subject is a place and a camera should move over it, see
-`references/stage.md`, "A picture with depth on one canvas". For a film with a vertical cut, sketch both frames there
+`references/stage.md`, "A picture with depth on one canvas". When the story is a journey across the world, see
+"A map" there and `references/method.md` section 15. For a film with a vertical cut, sketch both frames there
 first, each as its own composition (`references/method.md` section 13), then build `video/film.html` for the wide
 frame and `video/film-9x16.html` for the tall one (`references/stage.md`, "A vertical cut"). Build each for its own
 frame; never produce one by rearranging the other.
@@ -260,7 +266,12 @@ engines and are the reference for steps 4, 6 and 7. Its HyperFrames set-up and g
   scenes, building a long film in parallel, the captioned cut.
 - `references/playbook.md`: the record of films 1 to 5, the Bloom demo and "One Sitting": every voice, music and
   loudness setting the author approved, what the fact-checks and reviews caught, and the HyperFrames pipeline.
-- `scripts/new_film.mjs`: start a project (`--3d` adds the point layer), or refresh its engine with `--update`.
+- `scripts/new_film.mjs`: start a project (`--3d` adds the point layer, `--map` the map layer), or refresh its
+  engine with `--update`.
+- `assets/map/`: what `--map` adds to a project: `map.js` and Natural Earth coastlines at two levels of detail
+  (public domain). `tools/make_map_data.mjs` rebuilds the data from Natural Earth's GeoJSON.
+- `assets/demo/map/`: a 54-second gallery of the map layer (pins, a great-circle line in three styles, the camera,
+  the hand-off to a diagram). It is also the layer's test.
 - `assets/template/`: what a new project is made of. `video/stage.js`, `stage.css` (four looks) and fonts; `tools/`
   (clock, shots, check, render, audio chain, captions, music, hits, mix, voice post, X master, clip cutter);
   `narration/` (script parser, ElevenLabs and local voice, word alignment); `SCRIPT.md` and `DESIGN.md` to fill in.

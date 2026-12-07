@@ -444,3 +444,23 @@ recording of a real person in place of the narrator.
 - **The user decides what is published.** A short quoted clip with credit is common practice, and a platform can
   still flag it. Say in the delivery note which clips the film uses and where each came from.
 
+## 15. A story that moves across a map
+
+Some subjects are a journey: a supply chain, a voyage, a trade route, a signal crossing the world. Their anchor
+picture is a map with one line on it, and the engine has one (`references/stage.md`, "A map").
+
+- **The line is the film.** One line, drawn leg by leg, each leg on the phrase that names the next place. It is
+  never erased: by the last paragraph the whole journey is on screen, and that frame is the summary.
+- **Say what the line traces, and keep it honest.** Goods, designs, money and data take different roads. If the
+  thing being followed changes (a wafer becomes a design becomes a stream of bits), the line changes style at that
+  stop and the narration says so. A line that joins two places nothing travelled between is a false claim, however
+  good it looks. The fact-checker checks every leg: did this thing really go from here to there?
+- **Each stop is a push in and a hand-off.** The camera flies to the stop and closes in; the map dims; the diagram
+  that explains what happens there takes the screen; then the map returns and the line moves on. The viewer always
+  knows where they are, because they never left the map.
+- **One look for both.** The map and the diagrams share a ground and a palette. A paper map cutting to chalk
+  diagrams reads as two films.
+- **Pick a story with one surprising true number,** and compute it: a distance comes from the map's own
+  great-circle length, never from memory.
+- **Draw only what was true then.** For a story set in the past, today's borders are wrong: leave borders off, or
+  use the names of the time.

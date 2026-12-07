@@ -40,6 +40,10 @@ the stage, an orbit camera, and ready-made forms: word clusters, the layers of a
 grid of ten thousand cells, colliding galaxies, a sunflower that opens as a flower, a waveform. The same points
 become each subject in turn, and labels drawn in 2D follow them. `new_film.mjs --3d` adds it to a project.
 
+**A map layer** (`skills/explainer-video/assets/map/`, optional). For a story that moves across the world: Natural
+Earth coastlines on one canvas, a camera that flies between places, a line that draws itself along great circles,
+and pins that keep their size. `new_film.mjs --map` adds it to a project.
+
 **Tools that check the work** (`skills/explainer-video/assets/template/tools/`). `script_check` lints the script and
 its pacing before anything is built. `shots` makes contact sheets with the spoken words under each frame. `check`
 steps through the film and reports text off the frame, text on text, arrows through labels, unreadable sizes, weak

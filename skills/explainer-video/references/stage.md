@@ -5,7 +5,7 @@ Chrome and ffmpeg. The worked example is `assets/demo/bloom/video/film.html` in 
 a film, and copy from it. For a film whose picture is 3D (points, simulations, a space), `references/stage3d.md`
 adds a three.js point layer under the stage; everything here still applies.
 
-Contents: the idea · a film file · when (paragraphs) · where (scenes) · things · animating · camera · text helpers ·
+Contents: the idea · a film file · when (paragraphs) · where (scenes) · things · animating · camera · a picture with depth · a map · text helpers ·
 numbers, code, charts, canvas · sound hits · the tools · splitting a long film · traps
 
 ## The idea
@@ -152,6 +152,58 @@ swings over it, draw it on one `canvas()` node with a small pinhole camera. It n
   vertical cut; each film file brings its own positions, camera seats and type.
 
 The checker cannot see inside a canvas: it checks the type over it and nothing else, so look at more frames.
+
+## A map
+
+When the story moves across the world (a supply chain, a voyage, a route, a border), tell it on a map.
+`node <skill>/scripts/new_film.mjs <project> --map` adds `video/map/`: `map.js` and Natural Earth coastlines
+(public domain, bundled, nothing downloaded). `assets/demo/map/` is a short film that uses all of it.
+
+```html
+<script src="map/map-world.js"></script>
+<script src="map/map-detail.js"></script>      <!-- only when the camera goes closer than zoom 2.5 -->
+<script src="map/map.js"></script>
+```
+
+```js
+const M = StageMap(film, scene, {
+  centre: -170,                                   // the meridian in the middle of the map
+  places: { taipei: [121.56, 25.03], sf: [-122.42, 37.77] },      // [longitude, latitude], east and north positive
+  start: { fit: "world" }, shade: { top: 250 } });
+M.pin("taipei", p1.at("A pin marks"), { label: "Taipei", side: "left" });
+M.cam.fit(p1.at("keeps its size"), ["taipei", "sf"], { pad: 330, dur: 2.2 });
+const line = M.route("taipei", { color: "accent" });
+line.to("sf", p2.at("A line draws"), { dur: 2.6 });              // a great circle, drawn from its start to its head
+```
+
+| | |
+|---|---|
+| `M.cam.to(t, { at, zoom, cx, cy }, { dur, hop })` | fly to a place. Zoom 1 is the whole world across the frame; 2.5 an ocean; 6 a continent; 9 to 12 a country; past about 20 the coast turns to facets. `cx`, `cy`: where the place sits on the frame. A long flight pulls back on the way so both ends are seen; `hop: 0` stops that. |
+| `M.cam.fit(t, [places], { pad, area, dur })` | frame those places, inside the screen rectangle `area` when the type needs the rest |
+| `M.route(start, { color, lw, style })` then `.to(place, t, { dur, style, color, bend })` | one line, one leg per call, each along a great circle at a constant weight on screen. `style`: `solid`, `dash` or `dots`. `bend` bows a leg sideways, for two legs between the same places. `.fade(t, 0.3)` lets an old line recede. |
+| `line.km`, `line.legs[i].km`, `line.legs[i].north`, `M.km(a, b)` | great-circle lengths and a leg's highest latitude, computed |
+| `M.pin(place, t, { label, note, side, color, until })` | a dot that keeps its size, with its name beside it (`side`: left, right, top, bottom). `.pulse(t)`, `.hide(t)`. |
+| `M.label(place, "PACIFIC OCEAN", { minZoom, maxZoom, from, italic })` | a name engraved on the map in spaced capitals, shown between two zooms |
+| `M.dim(t, { ground: 0.3, marks: 0.25 })` | fade the map, and separately its lines and pins, while a diagram on `scene.hud` has the screen; `{ ground: 1, marks: 1 }` brings it back |
+| `M.shade(t, { top: 0 })` | the soft shade under the type on one side, in px, changed when the type leaves or arrives |
+| `M.screen(place, t)` | where a place is on the frame at t, for a thing placed while the camera rests |
+
+The colours come from the look's tokens, so the map works in every look. Options: `borders: true` draws Natural
+Earth's land borders (they are today's, and de facto: leave them off for a story set in another time, or one where a
+border is the dispute); `graticule: 0` removes the dotted grid; `colors: { sea, land, coast }` overrides.
+
+- **Centre the map on the story.** A line that crosses the map's edge is reported as a problem on the frame. For a
+  story that crosses the Pacific, `centre` is about -170.
+- **Write camera moves in the order they happen.** Each starts from where the one before left the camera.
+- **`fit` frames the dots, not their names.** Leave `pad` for the names, or give an `area`.
+- **Put distances on screen from `line.km`,** rounded the way the narration rounds them, and call `film.problem`
+  when the two stop agreeing (the demo does).
+- **Type stays in the DOM** on `scene.hud`, over a shaded side. Pin names and engraved names are on the canvas, where
+  the checker cannot see them: shoot every stop and look.
+- **Coastlines are simplified.** The detail set is 1:50m: good for a country, coarse for a city. Push in as far as
+  the region, then hand over to a diagram. Say "coastlines simplified" in `## Sources`.
+- **The hand-off to a diagram:** `M.dim()` on the phrase, the diagram on `scene.hud`, and the map back on a later
+  phrase with the next leg of the line. One scene spans the whole film, so the line is still there.
 
 ## Text helpers
 
