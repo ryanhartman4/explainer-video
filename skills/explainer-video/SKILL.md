@@ -122,7 +122,8 @@ three fresh ones at once: a **fact-checker** (every claim and every stated reaso
 line; flag true-but-misleading claims, missing credit for borrowed ideas, and results presented as new that the
 subject's own notes already have), a **builder check** (what would someone animating this still have to guess?) and
 a **listener** (one pass through the narration at speaking pace with no looking back, then: where it got lost, what
-still sounds written, what is padding, and what it could now explain). Without subagents, do the passes yourself
+still sounds written, what is padding, what it could now explain, and whether it can name the film's slogan and
+its surprise: if it cannot, the star in `references/method.md` section 1 has a gap). Without subagents, do the passes yourself
 with the script in one window and the source in the other. Fix what they find.
 
 A fact-check fix arrives as a written qualifier. Say each fix as talk, and put the exact form on screen or in

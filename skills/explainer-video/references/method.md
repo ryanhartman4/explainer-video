@@ -21,6 +21,18 @@ Write the **takeaway** first: one sentence the viewer should be able to say afte
 false no, sometimes gives a false yes, and you choose how often." If the sentence needs a second "and", cut scope
 until it does not. Everything that does not serve the sentence is left out, however interesting.
 
+Then test the takeaway against **Winston's star** (Patrick Winston, "How to Speak", MIT OpenCourseWare). An idea is
+remembered when it has five things:
+
+- a **symbol**: one picture that stands for it (the anchor picture of section 2);
+- a **slogan**: a few words that give a handle on it ("one push, one idea");
+- a **surprise**: the thing the viewer did not expect to be true;
+- a **salient idea**: one idea that sticks out. Salient means it stands out, which is different from important. A
+  film with five good ideas has none the viewer can name;
+- a **story**: how it was found, how it works, why it matters.
+
+Write one line for each in SCRIPT.md under the takeaway. A blank line there is a gap in the film.
+
 Then write the **question ladder**: the questions this viewer would ask, in the order they would ask them, where each
 answer raises the next. What does it store? How do you add something? How do you look something up? When is it
 wrong? How wrong? Each question becomes one paragraph of narration. A film built on the viewer's questions feels
@@ -82,8 +94,25 @@ colons, and no "you".
 - *A repo or system:* what you can do with it (show it) → one input's path through it → the one clever part, slowly
   → how you would check it works → what it does not do.
 
-**The opening** (first 8 seconds) is a question, a surprising number or a thing to picture. Never a greeting, never
-"in this video". Frame 0 is also the thumbnail: it already shows the question and the key picture.
+**The opening** (first 8 seconds) is a question, a surprising number, a thing to picture, or a **promise**: what the
+viewer will be able to do or explain by the end that they cannot now. A promise is the strongest of the four when
+the film teaches a skill or a method. Never a greeting, never "in this video", and never a joke: the listener is
+still tuning in to the voice (a joke can work as the last line). Frame 0 is also the thumbnail: it already shows
+the question and the key picture.
+
+**Four habits of a good lecturer** (Winston, "How to Speak"):
+- **Cycle.** Come back to the takeaway about three times: stated early, shown at the turn, restated at the close,
+  each time in slightly different words. At any moment some of the audience has drifted, and a viewer cannot
+  re-read.
+- **Build a fence.** Say what the idea is not, next to the thing it is most often confused with. One sentence, with
+  a picture of the near miss beside the real thing.
+- **Punctuate aloud.** At each seam, say where we are: "That's the first objection. The second one..." A viewer who
+  drifted gets back on at a seam. Number the parts when there are parts. On screen, a running list or tracker does
+  the same job.
+- **Ask a real question.** One the viewer can try to answer in the pause: neither so easy it insults them nor so
+  hard nobody would try. Then leave a beat of silence before the answer.
+
+Say once what is exciting about the subject, in plain words. Viewers are moved by a speaker who cares.
 
 **Talk.** The left column is how film 8 was first written. The right is the same facts as its author preferred
 them, by ear.
@@ -126,7 +155,9 @@ them, by ear.
 - Say what something is, then what it is called. Not the reverse.
 - Every sentence is about what is on screen. "This is really important" has no picture; cut it. A linking sentence
   needs no change of its own.
-- The close is short and returns to the takeaway in the film's own words. No "thanks for watching".
+- The close restates the takeaway in the film's own words and leaves the **contributions** on screen: what the film
+  showed, as two or three short lines over the finished anchor picture. Credits sit small beneath. No "thanks for
+  watching", no bare credits card, no "questions?": the last frame is the one a viewer screenshots.
 
 **Budget ideas, then words.** Talk takes more words than text. Film 8's facts took 300 words written and 525 as
 talk, and the film went from 2:21 to 3:23, although the voice spoke the talk faster (190 words a minute against
@@ -217,6 +248,10 @@ Six sizes exist and no others, so hierarchy stays consistent:
 - 26 px is the floor for anything a viewer should read; the checker rejects under 24.
 - **Eight words or fewer** in any text on screen while the voice is speaking. A viewer cannot read one sentence
   while hearing another. On-screen words are labels, key terms the narrator is saying right now, and numbers.
+  The reason: people have one language processor. Text on screen and a voice in the ear compete for it, and the
+  text wins. In Winston's words, the slides should be "condiments to what you're saying".
+- **At most one frame per film may be too much to take in**, on purpose, to show that something is overwhelming (a
+  wall of code, a tangle of wires). Hold it, say that it is too much, and move on. A second one is clutter.
 - The display face carries ideas; the mono face carries code, numbers, identifiers and anything typed; the text
   face carries labels. Never mix them inside one line.
 - Numbers use tabular figures (the `number()` node does) so they do not jiggle while counting.
