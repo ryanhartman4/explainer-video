@@ -8,6 +8,8 @@
 //        forms in video/forms3d/) and start from the 3D film.html. --update refreshes it in a project that has it.
 //   node <skill>/scripts/new_film.mjs <project-folder> --hyperframes   set up the back-up engine instead (after
 //        `npx hyperframes@0.9.13 init video` in that folder; see assets/hyperframes/README.md)
+//   node <skill>/scripts/new_film.mjs <project-folder> --map      also add the map layer (video/map/: map.js and Natural Earth
+//        coastlines) for a film whose story moves across a map. --update refreshes it in a project that has it.
 // It copies assets/template/ (the stage engine, fonts, tools, narration scripts), the narrator's reference clip, and
 // writes package.json. It downloads nothing.
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync, copyFileSync, readFileSync } from "node:fs";
@@ -18,7 +20,8 @@ const SKILL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2), update = argv.includes("--update"), hf = argv.includes("--hyperframes"), target = argv.find(a => !a.startsWith("--"));
 const vertical = argv.includes("--vertical");
 let threeD = argv.includes("--3d");
-if (!target) { console.error("usage: node new_film.mjs <project-folder> [--3d] [--vertical] [--update] [--hyperframes]"); process.exit(1); }
+let map = argv.includes("--map");
+if (!target) { console.error("usage: node new_film.mjs <project-folder> [--3d] [--map] [--vertical] [--update] [--hyperframes]"); process.exit(1); }
 const DEST = resolve(target);
 // yours once they exist: the script, the design, the film, and the two spelling lists
 const YOURS = new Set(["SCRIPT.md", "DESIGN.md", "film.config.json", "video/film.html", "narration/script.mjs", "tools/captions.mjs"]);
@@ -52,6 +55,8 @@ if (threeD && !hf) {                                  // the 3D layer first, so 
     const dst = join(DEST, to); if (!existsSync(dst) || update) { mkdirSync(dirname(dst), { recursive: true }); copyFileSync(join(SKILL, "assets/hyperframes/vendor", from), dst); copied++; } else kept++;
   }
 }
+if (!hf && existsSync(join(DEST, "video/map/map.js"))) map = true;       // a project that has the map layer keeps it up to date
+if (map && !hf) copyTree(join(SKILL, "assets/map"), rel => join(DEST, "video/map", rel), rel => rel === "README.md" || rel.startsWith("tools/"));
 copyTree(join(SKILL, "assets/template"), rel => join(DEST, rel), rel => hf && (STAGE_ONLY.test(rel) || rel === "tools/hits.mjs"));
 for (const d of ["narration/audio", "narration/voices", "video/data", "video/assets/audio", "out"].concat(hf ? [] : ["shots"])) mkdirSync(join(DEST, d), { recursive: true });
 for (const f of ["w_mid.wav", "w_mid.txt"]) if (!existsSync(join(DEST, "narration/voices", f))) copyFileSync(join(SKILL, "assets/voices", f), join(DEST, "narration/voices", f));
@@ -63,6 +68,6 @@ if (vertical && !hf) {                               // a second film file for t
 }
 if (!existsSync(join(DEST, "package.json"))) writeFileSync(join(DEST, "package.json"), JSON.stringify({ name: DEST.split(/[\\/]/).pop().toLowerCase().replace(/[^a-z0-9-]+/g, "-"), private: true, type: "module" }, null, 2) + "\n");
 if (!existsSync(join(DEST, ".gitignore"))) writeFileSync(join(DEST, ".gitignore"), "node_modules/\n.env.local\nshots/\nout/frames/\n__pycache__/\n.DS_Store\n");
-const added = [threeD && !hf && "the 3D point layer: references/stage3d.md", vertical && !hf && "a vertical cut: video/film-9x16.html"].filter(Boolean);
+const added = [threeD && !hf && "the 3D point layer: references/stage3d.md", map && !hf && "the map layer: references/stage.md, \"A map\"", vertical && !hf && "a vertical cut: video/film-9x16.html"].filter(Boolean);
 console.log(`${DEST}: ${copied} files copied, ${kept} kept as they were${hf ? " (HyperFrames back-up engine)" : added.length ? ` (with ${added.join("; ")})` : ""}`);
 console.log(hf ? `next: follow assets/hyperframes/README.md from step 4 (node tools/build.mjs builds the clock and index.html)` : `next:  cd "${DEST}"  &&  node tools/doctor.mjs`);

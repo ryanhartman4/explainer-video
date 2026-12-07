@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The map layer: a gallery</title>
+<link rel="stylesheet" href="stage.css">
+<script src="data/timing.js"></script>
+<script src="data/captions.js"></script>
+<script src="stage.js"></script>
+<script src="map/map-world.js"></script>
+<script src="map/map-detail.js"></script>
+<script src="map/map.js"></script>
+</head><body>
+<script>
+// The map layer: a gallery. SCRIPT.md has the narration and the beat sheet; each beat there is one block here.
+// It is also the map layer's test: run it again after changing map.js.
+Stage.film({ look: "chalk" }, film => {
+  const [p1, p2, p3, p4] = film.paras;
+  const A = film.scene(p1, p4);                                  // one picture for the whole film: the map
+  const M = StageMap(film, A, {
+    centre: -170,                                                // the Pacific in the middle: no line in this film crosses the map's edge
+    places: { taipei: [121.56, 25.03], sf: [-122.42, 37.77], seattle: [-122.33, 47.61], honolulu: [-157.86, 21.31] },
+    start: { fit: "world", pad: 0 }, shade: { top: 250 } });
+  M.label([-150, 2], "PACIFIC OCEAN", { italic: true, maxZoom: 5, from: p1.at("the Pacific") }).label([95, 36], "ASIA", { maxZoom: 2.2 }).label([-103, 46], "NORTH\nAMERICA", { maxZoom: 2.2 });
+  const pair = { x: 0, y: 150, w: 1920, h: 780 };                // where the picture sits between the title and the caption
+
+  // ---- 1. pins
+  const title = A.hud.text("One map, one line", { x: 120, y: 84, size: "head", id: "title" });
+  const taipei = M.pin("taipei", p1.at("A pin marks"), { label: "Taipei", side: "left" });
+  const sf = M.pin("sf", p1.at("A pin marks", 0.25), { label: "San Francisco", side: "right" });
+  film.hit("pop", p1.at("A pin marks")); film.hit("pop", p1.at("A pin marks", 0.25));
+  M.cam.fit(p1.at("keeps its size"), ["taipei", "sf"], { area: pair, pad: 330, dur: 2.2 });
+
+  // ---- 2. the line
+  const line = M.route("taipei", { color: "accent" });
+  line.to("sf", p2.at("A line draws"), { dur: 2.6 });
+  const leg = line.legs[0], shown = Math.round(leg.km / 100) * 100;
+  if (shown !== 10400) film.problem(`the narration says about 10,400 km; the great circle is ${leg.km.toFixed(0)} km`);
+  if (leg.north < 45) film.problem("the narration says the line bends north; its highest latitude is only " + leg.north.toFixed(1));
+  M.shade(p2.at("ten thousand four hundred", -0.6), { bottom: 260 });
+  const what = A.hud.text("Taipei to San Francisco", { x: 120, y: 880, size: "label", color: "muted", id: "what" }).show(p2.at("ten thousand four hundred", -0.3));
+  const km = A.hud.number(0, { x: 120, y: 928, size: "head", font: "mono", color: "accent", fmt: v => Math.round(v / 100) * 100 === 0 ? "0 km" : (Math.round(v / 100) * 100).toLocaleString("en-US") + " km", id: "km" })
+    .show(p2.at("ten thousand four hundred", -0.3)).to(p2.at("ten thousand four hundred"), { value: leg.km }, { dur: 1.2, ease: "out" });
+  film.hit("pluck", p2.at("ten thousand four hundred", 1.1), { pitch: 4 });
+  // the most northern point of the great circle, found by walking it
+  const top = (() => { let best = null; for (let i = 0; i <= 400; i++) { const f = i / 400, a = M.where("taipei"), b = M.where("sf"), R = Math.PI / 180;
+      const v = p => [Math.cos(p[1] * R) * Math.cos(p[0] * R), Math.cos(p[1] * R) * Math.sin(p[0] * R), Math.sin(p[1] * R)], u = v(a), w = v(b), ang = Math.acos(u[0] * w[0] + u[1] * w[1] + u[2] * w[2]);
+      const ka = Math.sin((1 - f) * ang) / Math.sin(ang), kb = Math.sin(f * ang) / Math.sin(ang), q = [0, 1, 2].map(k => ka * u[k] + kb * w[k]), ll = [Math.atan2(q[1], q[0]) / R, Math.asin(q[2]) / R];
+      if (!best || ll[1] > best[1]) best = ll; } return best; })();
+  const north = M.pin(top, p2.at("bends toward the north"), { label: Math.round(top[1]) + "° north", side: "top", color: "blue", r: 7, px: 30, until: p3.at("fly to a stop") });
+  film.hit("tick", p2.at("bends toward the north"), { pitch: 6 });
+
+  // ---- 3. the camera
+  M.shade(p3.at("fly to a stop", -0.3), { top: 0, bottom: 0 });
+  title.hide(p3.at("fly to a stop", -0.3)); what.hide(p3.at("fly to a stop", -0.3)); km.hide(p3.at("fly to a stop", -0.3));
+  M.cam.to(p3.at("fly to a stop"), { at: "taipei", zoom: 9, cx: 960, cy: 540 }, { dur: 2.0 });
+  taipei.pulse(p3.at("push in"));
+  M.cam.to(p3.at("A long flight"), { at: "sf", zoom: 9 }, { dur: 3.4 });
+  sf.pulse(p3.after("where you're going"));
+  M.cam.fit(p3.at("something else", -0.5), ["sf", "seattle"], { pad: 300, dur: 1.4 });
+  M.pin("seattle", p3.at("something else"), { label: "Seattle", side: "right" });
+  line.to("seattle", p3.at("something else", 0.2), { dur: 1.4, style: "dash" });
+  film.hit("pop", p3.at("something else"));
+
+  // ---- 4. the hand-off
+  const dimAt = p4.at("a diagram needs"), backAt = p4.at("it comes back");
+  M.dim(dimAt, { ground: 0.3, marks: 0.25 }, { dur: 0.7 });
+  const cells = Stage.cols(3, { x: 420, w: 1080, gap: 120 });
+  const boxes = ["in", "step", "out"].map((s, i) => A.hud.box({ x: cells[i].x, y: 450, w: cells[i].w, h: 180, label: s, labelSize: "body", fill: "panel", stroke: i === 1 ? "accent" : "ink", id: "box-" + s }));
+  Stage.each(boxes, dimAt + 0.3, (n, t) => n.show(t), 0.14);
+  const arrows = [0, 1].map(i => A.hud.arrow(boxes[i], boxes[i + 1], { id: "arrow-" + i }).show(dimAt + 0.9 + i * 0.2));
+  film.hit("thock", dimAt + 0.3);
+  [...boxes, ...arrows].forEach(n => n.hide(backAt - 0.2));
+  M.dim(backAt, { ground: 1, marks: 1 }, { dur: 0.8 });
+  M.cam.fit(backAt, ["taipei", "sf", "seattle", "honolulu"], { area: { x: 0, y: 0, w: 1700, h: 1080 }, pad: 230, dur: 1.8 });
+  M.pin("honolulu", p4.at("carries on"), { label: "Honolulu", side: "bottom" });
+  line.to("honolulu", p4.at("carries on", 0.2), { dur: 2.2, style: "dots", color: "blue" });
+  film.hit("chord", p4.at("carries on", 0.2));
+});
+</script>
+</body></html>

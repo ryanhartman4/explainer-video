@@ -1,8 +1,8 @@
 # The worked examples
 
-Four films: `bloom/` (2D, one file), `formations/` (a 2.5D picture with a moving camera, in a wide and a vertical
-cut), `one-sitting/` (3D, nine scene files, built by parallel agents) and `forms3d/` (a gallery of the ready-made
-3D forms).
+Five films: `bloom/` (2D, one file), `formations/` (a 2.5D picture with a moving camera, in a wide and a vertical
+cut), `one-sitting/` (3D, nine scene files, built by parallel agents), `forms3d/` (a gallery of the ready-made
+3D forms) and `map/` (a gallery of the map layer).
 
 Each example folder holds `film.jpg`, the whole-film contact sheet of the finished film (`formations/` also has
 `film-9x16.jpg`). Open it first: it is what the film looks like, and what your own `node tools/shots.mjs --film`
@@ -134,3 +134,23 @@ now the plugin's `stage3d.js`). After a voice is recorded: `sh tools/audio.sh &&
 `forms3d/video/scenes/` uses only its form's public options and anchors, so it is both the visual catalog and the
 forms' test. Run it the same way (`new_film.mjs --3d`, copy `forms3d/.` over it, `clock`, `check`, `shots`), and run
 it again after changing a form or `stage3d.js`.
+
+## The map gallery
+
+`map/` is a 54-second film on the map layer (`references/stage.md`, "A map"): pins, a great-circle line from Taipei
+to San Francisco whose length the film computes, a camera that pushes in and flies between stops, a line that
+changes style, and the hand-off to a diagram and back. It is the model for a film whose story moves across the
+world, and the map layer's test: run it again after changing `assets/map/map.js`. It has been built and checked on
+placeholder timing only; no voice has been recorded for it.
+
+```bash
+node <skill>/scripts/new_film.mjs /path/to/map-demo --map
+```
+
+```bash
+cp -R <skill>/assets/demo/map/. /path/to/map-demo/
+```
+
+```bash
+cd /path/to/map-demo && node tools/doctor.mjs && node tools/clock.mjs && node tools/check.mjs && node tools/shots.mjs --film
+```
